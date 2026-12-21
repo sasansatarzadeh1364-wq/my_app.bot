@@ -1,17 +1,21 @@
 name: Build Android APK
-
 on:
-  workflow_dispatch:
   push:
-    branches: [main]
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-22.04
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Debug workspace
+        run: |
+          pwd
+          ls -la
+          test -f buildozer.spec && echo "spec found" || echo "spec NOT found"
 
       - name: Install system dependencies
         run: |
@@ -33,7 +37,7 @@ jobs:
           pip install buildozer cython==0.29.36
 
       - name: Build debug APK
-        run: buildozer android debug
+        run: buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
